@@ -29,6 +29,14 @@ pipeline {
                 sh 'echo "Repository files:"'
                 sh 'ls -la'
             }
+stage('Verify Environment') {
+    steps {
+        dir('HealingHub') {
+            sh 'node --version'
+            sh 'npm --version'
+        }
+    }
+}
         }
     }
 }
