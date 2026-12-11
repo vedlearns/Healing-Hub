@@ -5,11 +5,15 @@ pipeline {
     tools {
         nodejs 'NodeJS-22'
     }
-    
+
     options {
         skipDefaultCheckout(true)
         timestamps()
         disableConcurrentBuilds()
+    }
+
+    environment {
+        PROJECT_DIR = 'HealingHub'
     }
 
     stages {
@@ -19,24 +23,25 @@ pipeline {
                 checkout scm
 
                 echo 'Repository checkout successful'
-
-                sh 'echo "Current directory:"'
-                sh 'pwd'
-
-                sh 'echo "Current commit:"'
                 sh 'git rev-parse HEAD'
-
-                sh 'echo "Repository files:"'
-                sh 'ls -la'
             }
-stage('Verify Environment') {
-    steps {
-        dir('HealingHub') {
-            sh 'node --version'
-            sh 'npm --version'
         }
-    }
-}
+
+        stage('Verify Environment') {
+            steps {
+                dir("${PROJECT_DIR}") {
+                    sh 'node --version'
+                    sh 'npm --version'
+                }
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir("${PROJECT_DIR}") {
+                    sh 'npm ci'
+                }
+            }
         }
     }
 }
