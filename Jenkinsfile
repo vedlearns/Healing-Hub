@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-22'
+    }
+    
     options {
         skipDefaultCheckout(true)
         timestamps()
